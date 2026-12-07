@@ -1,0 +1,2 @@
+Aim: To style a webpage using inline, internal and external CSS.
+Objective: To understand the three ways of adding CSS and when to use each, and to apply selectors, colors, units and typography to style text.
