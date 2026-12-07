@@ -1,0 +1,2 @@
+Aim: To enhance the registration form with HTML5 validation.
+Objective: To ensure correct and complete user input without JavaScript by using validation attributes such as required, pattern, min, max, minlength, maxlength and the email input type.
