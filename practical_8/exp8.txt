@@ -1,0 +1,2 @@
+Aim: To prepare an online college course webpage with basic SEO.
+Objective: To improve a page's search visibility and professionalism using meta tags, a favicon, a proper title, semantic elements and well-structured headings.
