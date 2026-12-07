@@ -1,0 +1,2 @@
+Aim: To create a college event webpage with images, audio and video.
+Objective: To embed and control multimedia using <img>, <audio> and <video> along with their attributes (such as src, alt, controls and autoplay) to make a page more engaging.
