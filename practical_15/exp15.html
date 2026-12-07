@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 15 - Responsive News Portal</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-header: #263840;
+      --bg-hero: #c62828;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --border-light: #e4e7eb;
+      --accent-link: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    a {
+      color: var(--accent-link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrapper {
+      width: 94%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--bg-header);
+      color: #ffffff;
+      padding: 1.25em 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      margin-bottom: 0.25em;
+    }
+
+    .site-subtitle {
+      font-size: 0.95rem;
+      color: #d9e2ec;
+      margin-bottom: 1em;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25em;
+      padding-top: 0.75em;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    nav a {
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Breaking Hero Banner */
+    .hero {
+      background-color: var(--bg-hero);
+      color: #ffffff;
+      min-height: 22vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5em;
+      margin-top: 1em;
+      border-radius: 6px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      margin-bottom: 0.35em;
+    }
+
+    .hero p {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* Main Content + Sidebar Grid */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 2.5fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+      align-items: start;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 1.15em;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65em;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      padding: 0.2em 0.55em;
+      border-radius: 4px;
+      background-color: #334e68;
+    }
+
+    .badge-tech { background-color: #1565c0; }
+    .badge-event { background-color: #6a1b9a; }
+    .badge-campus { background-color: #2e7d32; }
+    .badge-sports { background-color: #d84315; }
+    .badge-study { background-color: #00695c; }
+    .badge-clubs { background-color: #283593; }
+    .badge-notice { background-color: #ad1457; }
+    .badge-help { background-color: #0277bd; }
+    .badge-culture { background-color: #8e24aa; }
+
+    .card h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .read-more {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: auto;
+    }
+
+    /* Sidebar */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .sidebar-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 1.15em;
+    }
+
+    .sidebar-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75em;
+      padding-bottom: 0.4em;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sidebar-box ol {
+      padding-left: 1.25rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .sidebar-box li {
+      margin-bottom: 0.45em;
+    }
+
+    /* Responsive Techniques Table */
+    .techniques-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 1.25em;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .techniques-section h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65em 0.85em;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-header);
+      color: #d9e2ec;
+      text-align: center;
+      padding: 1.1em 1em;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: #ffffff;
+    }
+
+    /* Tablet Breakpoint (991px and below) */
+    @media (max-width: 991px) {
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile Breakpoint (600px and below) */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6em;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrapper">
+      <h1>Campus News Daily</h1>
+      <p class="site-subtitle">Chitkara University | Rajpura, Punjab, India - 140401</p>
+      <nav aria-label="Primary Navigation">
+        <a href="#top-stories">Top Stories</a>
+        <a href="#campus">Campus</a>
+        <a href="#sports">Sports</a>
+        <a href="#media-queries">Media Queries</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper" id="top-stories">
+    <section class="hero" aria-label="Breaking News">
+      <div>
+        <h2>BREAKING: Tech Fest 2026 on 20 November - Register Now!</h2>
+        <p>This section is 22vh tall, so its height changes with the screen height.</p>
+      </div>
+    </section>
+
+    <div class="content-layout">
+      <section class="news-grid" aria-label="Latest News">
+        <article class="card">
+          <span class="badge badge-tech">TECH</span>
+          <h3>Hackathon registrations open for first-year students</h3>
+          <p>Teams of up to four students can register for the college hackathon. Beginners are welcome.</p>
+          <a class="read-more" href="#story-hackathon">Read more &raquo;</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-event">EVENT</span>
+          <h3>Tech Fest 2026 to be held on 20 November</h3>
+          <p>Coding contests, robot races and cultural programmes are planned in the main auditorium.</p>
+          <a class="read-more" href="#story-techfest">Read more &raquo;</a>
+        </article>
+
+        <article class="card" id="campus">
+          <span class="badge badge-campus">CAMPUS</span>
+          <h3>New web technologies lab sessions begin</h3>
+          <p>Students of the first semester will practise HTML5 webpages in weekly lab sessions.</p>
+          <a class="read-more" href="#story-lab">Read more &raquo;</a>
+        </article>
+
+        <article class="card" id="sports">
+          <span class="badge badge-sports">SPORTS</span>
+          <h3>Inter-department cricket matches start</h3>
+          <p>Teams from all departments will play knock-out matches on the university ground.</p>
+          <a class="read-more" href="#story-cricket">Read more &raquo;</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-study">STUDY</span>
+          <h3>Library extends reading hours before exams</h3>
+          <p>The central library will stay open for longer hours during the examination period.</p>
+          <a class="read-more" href="#story-library">Read more &raquo;</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-clubs">CLUBS</span>
+          <h3>Coding club welcomes new members</h3>
+          <p>Students who like programming can join the club and take part in weekly challenges.</p>
+          <a class="read-more" href="#story-club">Read more &raquo;</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-notice">NOTICE</span>
+          <h3>IWT practical files to be submitted</h3>
+          <p>First-year students must submit the IWT practical file to their lab teacher before the due date.</p>
+          <a class="read-more" href="#story-iwt">Read more &raquo;</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-help">HELP</span>
+          <h3>Student help desk now open</h3>
+          <p>The help desk will answer questions about timetables, documents and portal login.</p>
+          <a class="read-more" href="#story-helpdesk">Read more &raquo;</a>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-culture">CULTURE</span>
+          <h3>Music and dance auditions announced</h3>
+          <p>Students who want to perform at Tech Fest can give their names to the cultural society.</p>
+          <a class="read-more" href="#story-auditions">Read more &raquo;</a>
+        </article>
+      </section>
+
+      <aside aria-label="Sidebar">
+        <div class="sidebar-box">
+          <h3>Trending</h3>
+          <ol>
+            <li>Hackathon registrations</li>
+            <li>Tech Fest 2026</li>
+            <li>Cricket matches</li>
+            <li>Library timings</li>
+            <li>Coding club</li>
+          </ol>
+        </div>
+
+        <div class="sidebar-box">
+          <h3>Quick Links</h3>
+          <ol>
+            <li><a href="https://www.chitkara.edu.in" target="_blank" rel="noopener noreferrer">University Website</a></li>
+            <li><a href="#media-queries">Media Queries</a></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <section class="techniques-section" id="media-queries" aria-label="Responsive Techniques Used">
+      <h2>Responsive Techniques Used</h2>
+      <table>
+        <thead>
+          <tr>
+            <th><em>Technique</em></th>
+            <th><em>Where it is used</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Viewport meta tag</td>
+            <td>&lt;meta name="viewport" ...&gt; in the head</td>
+          </tr>
+          <tr>
+            <td>Viewport units (vw, vh)</td>
+            <td>Heading size uses vw, hero height is 22vh</td>
+          </tr>
+          <tr>
+            <td>Relative units (%, em, rem)</td>
+            <td>Wrapper width 94%, padding in em, font sizes in rem</td>
+          </tr>
+          <tr>
+            <td>Breakpoint 991px</td>
+            <td>Tablet: two columns, sidebar moves below</td>
+          </tr>
+          <tr>
+            <td>Breakpoint 600px</td>
+            <td>Mobile: one column and stacked menu</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 Chitkara University |
+      <a href="https://www.chitkara.edu.in" target="_blank" rel="noopener noreferrer">www.chitkara.edu.in</a> |
+      Created by Vikesh Thakur
+    </p>
+  </footer>
+</body>
+</html>
