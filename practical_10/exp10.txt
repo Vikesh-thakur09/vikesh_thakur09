@@ -1,0 +1,2 @@
+Aim: To improve the student webpage for accessibility.
+Objective: To make the page usable by a wider range of people, including those using screen readers or keyboards, through semantic elements, labels, alt text, accessible form controls and keyboard-friendly navigation.
