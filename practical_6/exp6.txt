@@ -1,0 +1,2 @@
+Aim: To create an HTML5 student registration form.
+Objective: To collect user input with form elements such as text fields, radio buttons, checkboxes, dropdown lists, text areas and submit/reset buttons
