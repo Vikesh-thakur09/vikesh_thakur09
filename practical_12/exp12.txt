@@ -1,0 +1,2 @@
+Aim: To style a student profile webpage with different CSS selectors.
+Objective: To target specific elements precisely using element, class, ID and combined selectors, and to understand how they differ in scope and priority.
