@@ -1,0 +1,33 @@
+Aim: Build a department webpage using semantic HTML5 elements (header, nav, section, article, aside, footer).
+Theory:
+1. Introduction to semantic HTML
+A semantic element is an HTML element whose name clearly describes the meaning of its content, both to the browser and to the developer. For example, <footer> tells us that the content is the bottom part of a page, while <nav> tells us that it contains navigation links. In contrast, non-semantic elements such as <div> and <span> do not tell anything about their content and are only used as general containers. Before HTML5, web designers wrote pages using many <div> tags with ids like "header" or "footer". HTML5 introduced ready-made semantic tags so that the structure of a page is understood directly from the tags.
+2. Advantages of using semantic elements
+•  Readability: the code is easy to read and understand for the developer and for other team members.
+•  SEO: search engines understand the importance of each part of the page and can rank it better.
+•  Accessibility: screen readers used by visually impaired users can jump directly to the navigation or main content.
+•  Maintenance: it is easier to update and change a page because every part has a clear role.
+3. Layout of a semantic webpage
+A typical semantic page has a header at the top, a navigation bar below it, the main content with sections and articles, a sidebar, and a footer at the bottom. Fig. 3.1 shows this layout.
+4. Semantic elements used in this experiment
+Element	Purpose	Example on the department page
+<header>	Introductory content at the top of a page or section, such as the title or logo.	Department name and university name
+<nav>	A block of navigation links to other pages or sections.	Home, About, Programs, Labs links
+<main>	The main content of the page. Only one <main> is allowed in a page.	About, programs, labs and faculty
+<section>	A group of related content with a heading, e.g. a chapter or a topic.	About, Programs, Laboratories, Faculty
+<article>	Independent, self-contained content that makes sense on its own.	Who We Are, Vision, Mission, each lab
+<aside>	Content related to the main content but placed on the side.	Latest news, quick links, contact
+<footer>	Closing content at the bottom, such as copyright or contact details.	Copyright and author name
+5. Other useful elements
+Apart from the six main elements, HTML5 has other semantic tags. The <address> tag shows contact information, the <time> tag marks a date or time in a machine-readable form (using its datetime attribute), the <figure> and <figcaption> tags are used for an image with a caption, and the <mark> tag highlights text. These are used in the page to make the news and contact parts more meaningful.
+6. Difference between <section>, <article> and <div>
+•  <section> groups related content under a heading, e.g. the Programs part of the page.
+•  <article> a standalone piece of content that can be reused or published on its own, e.g. a news item or a blog post.
+•  <div> a general container with no meaning, mainly used for styling with CSS.
+7. Rules for using semantic elements
+•  Use one <h1> for the main title and the lower headings (<h2>, <h3>) inside sections and articles.
+•  A <section> or <article> should normally have a heading.
+•  <header> and <footer> can be used inside sections or articles also, not only for the whole page.
+•  Use <div> only when no semantic element fits.
+8. Working of the program
+The program builds a webpage for the Department of Computer Science and Engineering on one A4-sized page. The <header> displays the department name and the <nav> bar contains links that jump to different sections. The <main> element holds four <section> parts (About, Programs, Laboratories and Faculty), and each section contains <article> elements for the individual topics. The <aside> on the right side shows news, quick links, important dates and contact details. Finally, the <footer> shows the copyright line. A small amount of CSS is written in the <style> tag only to give colours and to arrange the page in two columns; the structure itself is created entirely by the semantic tags.
