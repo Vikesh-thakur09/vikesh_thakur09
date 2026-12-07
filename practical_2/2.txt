@@ -1,0 +1,20 @@
+Aim: Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.
+Theory:
+1. Introduction to HTML
+HTML stands for HyperText Markup Language. It is the standard language used to create web pages. It is called a markup language because it uses tags to mark the different parts of a document, such as a heading, a paragraph or a link, so that the browser knows how to display them. It is called hypertext because it allows a user to jump from one page to another by clicking a link. HTML does not perform calculations like a programming language; it only describes the structure and meaning of the content. Styling is done with CSS and behaviour is added with JavaScript.
+An HTML document is a plain text file saved with the extension .html or .htm. It can be written in any text editor such as Notepad or VS Code and is opened in a web browser such as Chrome, Firefox or Edge. The browser reads the file from top to bottom and displays the formatted page.
+2. HTML5 and its features
+HTML5 is the latest major version of HTML. It was introduced to make web pages simpler to write and richer in features. The DOCTYPE declaration became very short (<!DOCTYPE html>), and many new elements were added.
+•  Semantic tags: elements such as <header>, <nav>, <section>, <article>, <aside> and <footer> describe the meaning of each part of the page.
+•  Multimedia: <audio> and <video> play sound and video without any plug-in.
+•  Better forms: new input types such as email, date, number and attributes such as required and placeholder.
+•  Device support: it works on mobile phones, tablets and computers.
+3. Basic structure of an HTML document
+Every HTML5 page follows the same skeleton. The elements used in this experiment are explained in the table below.
+Tag	Purpose
+<!DOCTYPE html>	Tells the browser that the document is written in HTML5. It is not an HTML tag and has no closing tag.
+<html lang="en">	Root element that contains the whole page. The lang attribute gives the language of the page.
+<head>	Holds information about the page that is not displayed directly: title, meta tags and styles.
+<meta charset="UTF-8">	Sets the character encoding so that all symbols and languages are shown correctly.
+<title>	Gives the name of the page that appears on the browser tab.
+<body>	Contains everything that is visible on the page: text, images, links, tables, etc.
