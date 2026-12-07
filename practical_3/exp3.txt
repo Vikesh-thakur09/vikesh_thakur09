@@ -1,0 +1,2 @@
+Aim: To build a department webpage using semantic HTML5 elements.
+Objective: To replace generic <div> layouts with meaningful tags (<header>, <nav>, <section>, <article>, <aside>, <footer>) so the page is better structured, more accessible and easier for search engines to understand.
